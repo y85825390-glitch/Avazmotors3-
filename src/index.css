@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", "Manrope", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth GPU-only scooter riding animation across the hero track */
+@keyframes scooter-cruise {
+  0% {
+    transform: translate3d(-140px, 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(100vw + 140px), 0, 0);
+  }
+}
+
+@keyframes wheel-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rider-bob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+@keyframes road-dash {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-64px, 0, 0);
+  }
+}
+
+.animate-scooter-cruise {
+  animation: scooter-cruise 14s linear infinite;
+}
+
+.animate-wheel-spin {
+  animation: wheel-spin 0.45s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-rider-bob {
+  animation: rider-bob 0.7s ease-in-out infinite;
+}
+
+.animate-road-dash {
+  animation: road-dash 0.75s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scooter-cruise,
+  .animate-wheel-spin,
+  .animate-rider-bob,
+  .animate-road-dash {
+    animation: none;
+  }
+  .animate-scooter-cruise {
+    transform: translate3d(38%, 0, 0);
+  }
+}

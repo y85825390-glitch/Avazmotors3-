@@ -1,0 +1,6 @@
+{
+  "name": "AvazMoto",
+  "description": "Zamonaviy elektr va klassik skuterlar saloni — O'zbek so'mida narxlar, kunduzgi va tungi rejim, ko'p tilli interfeys va Telegram orqali tezkor buyurtma.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
